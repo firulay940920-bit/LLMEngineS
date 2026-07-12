@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "LLMEngineWinUI (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "LLMEngineWinUI (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

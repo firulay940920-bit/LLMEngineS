@@ -1,0 +1,28 @@
+# Build outputs and dependencies
+dist/
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+*.zip
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# CMake / C++ Builds
+LLM_Engine_Ligero/build/
+LLM_Engine_Ligero/.cache/
+CMakeCache.txt
+CMakeFiles/
+
+# App Data
+settings.json
+history_*.json
+model/
+
+# Artifacts
+LLMEngineS-Release.zip
