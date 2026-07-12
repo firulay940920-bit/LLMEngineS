@@ -602,7 +602,7 @@ namespace LLMEngineWinUI
             {
                 Title = LocalizationManager.GetString("ModelConfig", "Model Configuration"),
                 Content = panel,
-                PrimaryButtonText = LocalizationManager.GetString("LoadToRAM", "Load to RAM"),
+                PrimaryButtonText = LocalizationManager.GetString("LoadModelBtn", "Cargar Modelo..."),
                 CloseButtonText = LocalizationManager.GetString("Cancel", "Cancel"),
                 XamlRoot = this.XamlRoot
             };
@@ -610,11 +610,11 @@ namespace LLMEngineWinUI
             var result = await dialog.ShowAsync();
             if (result == ContentDialogResult.Primary && !string.IsNullOrWhiteSpace(_settings.ModelPath))
             {
-                await ExecuteLoadModelToRAM();
+                await ExecuteLoadModel();
             }
         }
 
-        private async Task ExecuteLoadModelToRAM()
+        private async Task ExecuteLoadModel()
         {
             ContentDialog loadingDialog = new ContentDialog
             {
@@ -849,7 +849,7 @@ namespace LLMEngineWinUI
                     _messages.Add(new ChatMessage { Text = LocalizationManager.GetString("NoModelSelected", "No model selected. Please select a model in 'Load Model' first."), IsUser = false });
                     return;
                 }
-                await ExecuteLoadModelToRAM();
+                await ExecuteLoadModel();
                 if (!_isModelLoadedInRAM) return; // Load failed
             }
 
